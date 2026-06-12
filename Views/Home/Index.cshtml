@@ -1,0 +1,117 @@
+﻿@model List<FinlandCasinoHotels.Models.HotelCard>
+@{
+    ViewData["Title"] = "Home";
+    var featured = Model.First();
+    var others = Model.Skip(1).ToList();
+}
+
+<section class="hero hero-image" style="background-image: url('/images/hero.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <span class="hero-badge">Clean & Comfortable</span>
+        <h1>Clean Casino Resorts</h1>
+        <p class="lead">
+            Well-kept casino hotels with tidy rooms, organized gaming floors, and straightforward guest service.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" asp-action="Contact">Get in Touch</a>
+            <a class="btn btn-outline-light" asp-action="About">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Featured</span>
+            <h2>Our Top Resort</h2>
+            <p class="section-intro">Properties selected for cleanliness, comfort, and clear guest experience.</p>
+        </div>
+
+        <article class="resort-featured">
+            <div class="resort-featured-image">
+                <img src="@featured.ImageUrl" alt="@featured.Name" loading="lazy" />
+            </div>
+            <div class="resort-featured-body">
+                <span class="resort-meta">@featured.Location</span>
+                <h3>@featured.Name</h3>
+                <p>@featured.Description</p>
+                <div class="amenity-tags">
+                    @foreach (var amenity in featured.Amenities)
+                    {
+                        <span class="amenity-tag">@amenity</span>
+                    }
+                </div>
+                <a class="btn btn-accent mt-3" asp-action="Contact">Inquire</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">More Resorts</span>
+            <h2>Explore Our Properties</h2>
+        </div>
+
+        <div class="resort-grid">
+            @foreach (var hotel in others)
+            {
+                <article class="resort-card">
+                    <div class="resort-card-image">
+                        <img src="@hotel.ImageUrl" alt="@hotel.Name" loading="lazy" />
+                    </div>
+                    <div class="resort-card-body">
+                        <span class="resort-meta">@hotel.Location</span>
+                        <h3>@hotel.Name</h3>
+                        <p>@hotel.Description</p>
+                        <div class="amenity-tags">
+                            @foreach (var amenity in hotel.Amenities)
+                            {
+                                <span class="amenity-tag">@amenity</span>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Standards</span>
+            <h2>What We Look For</h2>
+        </div>
+        <div class="info-grid">
+            <div class="info-block">
+                <h3>Clean Rooms</h3>
+                <p>Fresh linens, clear housekeeping schedules, and rooms ready when you arrive.</p>
+            </div>
+            <div class="info-block">
+                <h3>Organized Casino Floors</h3>
+                <p>Well-lit gaming areas with readable signage and a layout that is easy to follow.</p>
+            </div>
+            <div class="info-block">
+                <h3>Simple Service</h3>
+                <p>Front desks and concierges that answer questions clearly without hassle.</p>
+            </div>
+            <div class="info-block">
+                <h3>Responsible Play</h3>
+                <p>All properties serve guests 18 and older with responsible gaming support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Planning a Visit?</h2>
+            <p>Contact us for resort details, availability questions, or general inquiries.</p>
+            <a class="btn btn-accent" asp-action="Contact">Contact Us</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,692 @@
+:root {
+    --color-bg: #0f1117;
+    --color-bg-alt: #161b24;
+    --color-surface: #1c2230;
+    --color-text: #eef1f6;
+    --color-text-muted: #9aa3b2;
+    --color-border: #2a3344;
+    --color-accent: #3db88a;
+    --color-accent-hover: #34a37a;
+    --color-accent-muted: rgba(61, 184, 138, 0.15);
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding-top: 64px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Header */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar {
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text) !important;
+    text-decoration: none;
+}
+
+.nav-link {
+    color: var(--color-text-muted) !important;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.75rem !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-accent) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--color-border);
+    padding: 0.35rem 0.55rem;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.navbar-collapse {
+    background: var(--color-bg);
+}
+
+@media (min-width: 992px) {
+    .navbar-collapse {
+        background: transparent;
+    }
+}
+
+/* Buttons */
+.btn-accent {
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: #0f1117;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-accent:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: #0f1117;
+}
+
+.btn-outline-light {
+    color: var(--color-text);
+    border: 1px solid rgba(238, 241, 246, 0.35);
+    background: transparent;
+    font-weight: 500;
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text);
+    border-color: rgba(238, 241, 246, 0.5);
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #0f1117;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: #0f1117;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 72vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-image {
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15, 17, 23, 0.88) 0%, rgba(15, 17, 23, 0.55) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 0 4rem;
+    max-width: 680px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    background: var(--color-accent-muted);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.hero .lead {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+    max-width: 560px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Sections */
+.section {
+    padding: 4rem 0;
+}
+
+.section-alt {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.section-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+}
+
+.section-header h2,
+.section > .container > h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.section-intro {
+    color: var(--color-text-muted);
+    margin: 0;
+    max-width: 600px;
+}
+
+/* Featured resort */
+.resort-featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.resort-featured-image {
+    min-height: 320px;
+}
+
+.resort-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.resort-featured-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.resort-meta {
+    font-size: 0.82rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+.resort-featured-body h3,
+.resort-card-body h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.resort-featured-body p,
+.resort-card-body p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.amenity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.amenity-tag {
+    padding: 0.25rem 0.7rem;
+    background: var(--color-accent-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+}
+
+/* Resort grid */
+.resort-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.resort-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resort-card:hover {
+    border-color: rgba(61, 184, 138, 0.4);
+    box-shadow: var(--shadow);
+}
+
+.resort-card-image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.resort-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.resort-card:hover .resort-card-image img {
+    transform: scale(1.03);
+}
+
+.resort-card-body {
+    padding: 1.5rem;
+}
+
+/* Info grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.info-block {
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.info-block h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-accent);
+}
+
+.info-block p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+/* CTA */
+.cta-box {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    background: var(--color-surface);
+}
+
+.cta-box h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.cta-box p {
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+}
+
+/* Page header */
+.page-header {
+    position: relative;
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+}
+
+.page-header-image {
+    background-size: cover;
+    background-position: center;
+    min-height: 280px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.page-header-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 17, 23, 0.95) 20%, rgba(15, 17, 23, 0.5) 100%);
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: var(--color-text-muted);
+    margin: 0;
+    max-width: 600px;
+}
+
+/* About layout */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.about-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.about-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Content pages */
+.content-section {
+    padding: 2.5rem 0 4rem;
+}
+
+.content-card {
+    max-width: 900px;
+    padding: 1.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.about-layout .content-card {
+    max-width: none;
+}
+
+.content-card h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-accent);
+}
+
+.content-card h2:first-of-type {
+    margin-top: 0;
+}
+
+.content-card p,
+.content-card li {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.content-card ul {
+    padding-left: 1.25rem;
+}
+
+.content-card ul li {
+    margin-bottom: 0.4rem;
+}
+
+/* Contact */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-info-card,
+.contact-form-card {
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.contact-info-card h3,
+.contact-form-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.contact-detail {
+    margin-bottom: 1.25rem;
+}
+
+.contact-detail h5 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    margin-bottom: 0.2rem;
+}
+
+.contact-detail p {
+    color: var(--color-text-muted);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.form-label {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.form-control {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    background: var(--color-bg);
+    border-color: var(--color-accent);
+    color: var(--color-text);
+    box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+
+.form-control::placeholder {
+    color: #6b7585;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.text-danger {
+    font-size: 0.8rem;
+}
+
+.alert-success-custom {
+    background: var(--color-accent-muted);
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--color-border);
+    padding: 2.5rem 0 0;
+    margin-top: auto;
+    background: var(--color-bg-alt);
+}
+
+.footer-brand {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.footer-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    max-width: 400px;
+}
+
+.footer-heading {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.footer-disclaimer {
+    margin-top: 0.35rem !important;
+    font-size: 0.8rem !important;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .resort-featured,
+    .about-layout,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resort-featured-image {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-content {
+        padding: 4rem 0 3rem;
+    }
+
+    .section {
+        padding: 3rem 0;
+    }
+
+    .content-card {
+        padding: 1.25rem;
+    }
+}
